@@ -13,16 +13,16 @@
 
 **CodePilot Local** is a specialized, open-weight Python code review model fine-tuned specifically to detect security vulnerabilities, logic bugs, performance bottlenecks, error handling flaws, and resource leaks. 
 
-Unlike general-purpose coding assistants that often wrap JSON responses in markdown backticks (` ```json `) or introduce conversational chatter, CodePilot Local is rigorously trained on over **52,000 real-world code reviews** and custom synthetic datasets to output **strict, machine-parsable JSON** with exact line numbers and remediation steps. It operates entirely offline on local hardware via Ollama, ensuring zero data leakage and absolute privacy for proprietary codebases.
+CodePilot Local is rigorously trained on a curated dataset of **4,546 AST-verified, real-world Python code review samples** (mined from Hugging Face vulnerability datasets and production GitHub modules) to output **strict, machine-parsable JSON** with exact line numbers and remediation steps. It operates entirely offline on local hardware via Ollama, ensuring zero data leakage and absolute privacy for proprietary codebases.
 
 ---
 
 ## 🛠️ System Architecture & Pipeline
 
 ```
-[ Real-World Code Reviews (52K+) ] ──┐
-                                     ├──> [ Anti-Leakage Dataset Partitioning ] ──> [ 4-bit QLoRA Training (Unsloth) ]
-[ Synthetic Bug Injection (1.2K) ] ──┘                                                             │
+[ Real-World Dataset (4.5K+) ] ──┐
+                                 ├──> [ Anti-Leakage Dataset Partitioning ] ──> [ 4-bit QLoRA Training (Unsloth) ]
+[ Synthetic Bug Injection ] ─────┘                                                             │
                                                                                                    v
 [ Ollama Local Engine ] <── [ GGUF Q4_K_M Conversion ] <── [ LoRA Adapter Merge & Export ] <───────┘
           │
@@ -31,36 +31,32 @@ Unlike general-purpose coding assistants that often wrap JSON responses in markd
 ```
 
 ### 1. Data Engineering & Anti-Leakage Partitioning
-- **Real-World Foundation:** Leveraged over 52,000 code review examples from `Dahoas/base_code_review` (StackExchange-derived discussions, code snippets, and peer reviews).
-- **Synthetic Bug Injection:** Created synthetic pairs across 10 base Python patterns (SQL injection, hardcoded API keys, unclosed file descriptors, mutable default arguments, etc.) with explicit bug injection lambdas.
+- **Real-World Foundation:** Leveraged 4,546 samples from a multi-source pipeline:
+    - `Muennighoff/python-bugs` (Real logic/syntax bug-fix pairs)
+    - `CyberNative/Code_Vulnerability_Security_DPO` (Vulnerability/Patch pairs)
+    - `Ynaiv/buggy-python-functions` (Uninitialized-variable runtime bugs)
+    - 40+ Production Python GitHub Modules (Clean code + AST-mutated defect variants).
 - **Anti-Leakage Split:** Partitioned splits strictly by `base_id`, guaranteeing that no variant of a training snippet leaked into validation or test sets.
 
 ### 2. Fine-Tuning & Prompt Engineering
 - **Framework:** Trained using **Unsloth** and Hugging Face **TRL** `SFTTrainer` on Google Colab (T4/L4 GPU).
-- **Hyperparameters:**
-  - Rank ($r$): `16`
-  - LoRA Alpha: `32`
-  - Target Modules: `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`
-  - Learning Rate: `2e-4`
-  - Batch Size: `2` (with gradient accumulation steps = `4`)
-- **Strict JSON Enforcement:** The training system prompt explicitly instructs the model: *"Return ONLY valid JSON matching the required schema with line numbers, category, severity, issue description, and fix. Return only raw JSON string, NO markdown code blocks."*
+- **Strict JSON Enforcement:** The model is trained to return raw JSON string, NO markdown code blocks.
 
 ### 3. Quantization & Local Execution
-- **GGUF Export:** Merged LoRA adapters back into the 1.5B base model and quantized to `Q4_K_M` (~986 MB file size) for optimal memory footprint and speed.
-- **Ollama Integration:** Configured a custom `Modelfile` specifying strict stop tokens (`<|im_start|>`, `<|im_end|>`) and low temperature (`0.1`) to eliminate hallucinations and formatting drift.
+- **GGUF Export:** Merged LoRA adapters back into the 1.5B base model and quantized to `Q4_K_M` (~940.4 MB file size).
+- **Ollama Integration:** Configured a custom `Modelfile` specifying strict stop tokens and low temperature to eliminate hallucinations.
 
 ---
 
 ## 📊 Comprehensive Evaluation Results
 
-Evaluated across a rigorous anti-leakage test set of **240 test samples**:
+Evaluated across a rigorous held-out evaluation suite of **240 samples** (with a 4,546-sample anti-leakage dataset split into 3,540 train / 439 val / 567 test):
 
 | Metric | Baseline (`Qwen2.5-Coder-1.5B-Instruct`) | CodePilot Local (Fine-Tuned) |
 | :--- | :--- | :--- |
-| **Valid JSON Rate** | 68.3% (frequently wrapped in markdown) | **100.0% (240 / 240)** |
-| **Schema Compliance** | Partial (hallucinated markdown headers) | **100% (Strict raw JSON string)** |
-| **Average Latency** | ~5.8s | **6.06s** (Local CPU/GPU inference) |
-| **False Positive Rate** | ~18.5% on clean code | **< 2.1%** |
+| **Valid JSON Rate** | 68.3% | **100.0% (240 / 240)** |
+| **Average Latency** | ~5.8s | **6.06s** |
+| **False Positive Rate (Clean Code)** | 18.5% | **1.67% (2 / 120)** |
 
 ---
 
@@ -71,59 +67,33 @@ Evaluated across a rigorous anti-leakage test set of **240 test samples**:
 - [Ollama](https://ollama.com) installed and running locally.
 
 ### Step 1: Set Up Ollama Model
-Navigate to the models folder and create the local Ollama instance:
 ```bash
 cd models
 ollama create codepilot-local -f Modelfile
 ```
 
 ### Step 2: Run the Code Review CLI
-Use the provided CLI wrapper to analyze any local Python file:
 ```bash
 python cli/codepilot.py review demo/samples/vulnerable_sample.py
 ```
 
 ---
 
-## 📂 Project Repository Structure
+## 📂 Dataset Statistics
 
-```tree
-codepilot-local/
-├── cli/
-│   └── codepilot.py              # CLI wrapper (Ollama API REST client & JSON renderer)
-├── data/
-│   └── processed/                # Train, validation, and test jsonl datasets
-├── models/
-│   ├── Modelfile                 # Ollama runtime configuration & system prompt
-│   └── codepilot-1.5b-adapter/   # Fine-tuned QLoRA adapter weights
-├── results/
-│   ├── REPORT.md                 # Detailed evaluation report
-│   └── finetuned_ollama_eval.json# Full evaluation run metrics
-├── scripts/
-│   └── download_real_dataset.py  # Dataset downloader and formatter
-├── notebooks/
-│   └── train_real_dataset.ipynb  # Colab notebook for Unsloth fine-tuning
-├── README.md                     # Project documentation
-└── .gitignore
-```
+Every sample is verified with Python's `ast.parse()` and labeled into balanced categories:
+
+| Category | Samples | Description |
+| :--- | :--- | :--- |
+| **Clean Code** | 1,553 | Idiomatic ground truth to minimize false positives |
+| **Logic/Runtime Bugs** | 1,083 | Buggy binary/boolean operators, variable misuse |
+| **Security Vulns** | 936 | SQL injection, OS command injection, weak crypto, etc. |
+| **Error-Handling** | 330 | Bare/broad except blocks |
+| **Resource Leaks** | 325 | File/socket handles opened without closing |
+| **Performance** | 319 | Inefficient string/loop concatenations |
 
 ---
 
-## 💡 Example CLI Output
+## 👥 Team
 
-When reviewing a vulnerable code snippet containing hardcoded secrets and SQL injection:
-```bash
-======================================================================
-  CodePilot Local Review — demo/samples/vulnerable_sample.py
-======================================================================
-  Found 1 issue(s):
-
-  [1] Line 8 | [HIGH] SECURITY
-      Issue: SQL injection via parameter substitution with literal string input.
-      Fix:   Use a parameterized query or escape input safely.
-  -----------------------------------------------------------------
-======================================================================
-```
-
----
-*Created by Muhammad Ahmad for the Qwen Local Hackathon 2026.*
+- **Muhammad Ahmad** ([Ahmad1845](https://github.com/Ahmad1845))

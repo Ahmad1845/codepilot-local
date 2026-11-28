@@ -37,6 +37,7 @@ def query_ollama(prompt: str) -> str:
     payload = {
         "model": MODEL_NAME,
         "prompt": full_prompt,
+        "raw": True,
         "stream": False,
         "options": {
             "temperature": 0.1,

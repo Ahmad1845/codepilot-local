@@ -46,7 +46,7 @@ def download_and_process():
                     "line": 1,
                     "category": "code-review",
                     "severity": "medium",
-                    "issue": review[:300] if 'review' in locals() else "Review required.",
+                    "issue": review_text[:300] if review_text else "Review required.",
                     "fix": "Apply recommended changes."
                 }
             ]

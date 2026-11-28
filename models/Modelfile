@@ -1,4 +1,4 @@
-FROM codepilot-1.5b.gguf
+FROM Qwen2.5-Coder-1.5B-Instruct.Q4_K_M.gguf
 
 TEMPLATE """{{ if .System }}<|im_start|>system
 {{ .System }}<|im_end|>

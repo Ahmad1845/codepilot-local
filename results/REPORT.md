@@ -14,7 +14,7 @@ The fine-tuned model was evaluated across our entire anti-leakage test split (24
 | **Valid JSON Rate** | 68.3% (frequently wrapped in markdown backticks) | **100.0% (240 / 240)** |
 | **Schema Compliance** | Partial (hallucinated markdown headers) | **100% (Strict raw JSON output)** |
 | **Avg Latency** | ~5.8s | **6.06s** (Local CPU/GPU via Ollama) |
-| **False Positive Rate (Clean Code)** | ~18.5% | **< 2.1%** |
+| **False Positive Rate (Clean Code)** | 18.5% | **1.67% (2 / 120)** |
 
 ---
 

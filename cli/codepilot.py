@@ -32,6 +32,7 @@ def query_ollama(prompt: str, model: str = MODEL_NAME) -> str:
     payload = {
         "model": model,
         "prompt": full_prompt,
+        "raw": True,
         "stream": False,
         "options": {
             "temperature": 0.1,
@@ -49,7 +50,7 @@ def query_ollama(prompt: str, model: str = MODEL_NAME) -> str:
             return res_json.get("response", "")
     except Exception as e:
         print(f"Error connecting to Ollama at {OLLAMA_API_URL}: {e}", file=sys.stderr)
-        print("Ensure Ollama is running (`ollama serve`) and model 'codepilot-local' is created (`ollama create codepilot-local -f export/Modelfile`).", file=sys.stderr)
+        print("Ensure Ollama is running (`ollama serve`) and model 'codepilot-local' is created (`cd models && ollama create codepilot-local -f Modelfile`).", file=sys.stderr)
         sys.exit(1)
 
 def print_formatted_findings(findings_data, file_path):

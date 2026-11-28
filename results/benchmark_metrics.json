@@ -1,0 +1,89 @@
+{
+  "dataset": {
+    "total_samples": 4546,
+    "unique_base_groups": 838,
+    "splits": {
+      "train": 3540,
+      "val": 439,
+      "test": 567
+    },
+    "categories": {
+      "security": 936,
+      "bug": 1083,
+      "clean (0 findings)": 1553,
+      "error-handling": 330,
+      "resource-leak": 325,
+      "performance": 319
+    },
+    "sources": {
+      "hf:CyberNative/Code_Vulnerability_Security_DPO": 717,
+      "hf:Muennighoff/python-bugs": 1785,
+      "hf:Ynaiv/buggy-python-functions": 133,
+      "github:psf/requests/src/requests/utils.py": 132,
+      "github:psf/requests/src/requests/auth.py": 24,
+      "github:psf/requests/src/requests/cookies.py": 96,
+      "github:psf/requests/src/requests/sessions.py": 18,
+      "github:psf/requests/src/requests/models.py": 132,
+      "github:psf/requests/src/requests/adapters.py": 24,
+      "github:pallets/flask/src/flask/helpers.py": 36,
+      "github:pallets/flask/src/flask/json/provider.py": 24,
+      "github:pallets/flask/src/flask/ctx.py": 78,
+      "github:pallets/flask/src/flask/config.py": 24,
+      "github:pallets/flask/src/flask/templating.py": 72,
+      "github:pallets/flask/src/flask/views.py": 18,
+      "github:pallets/werkzeug/src/werkzeug/security.py": 6,
+      "github:pallets/werkzeug/src/werkzeug/http.py": 60,
+      "github:pallets/werkzeug/src/werkzeug/utils.py": 30,
+      "github:pallets/werkzeug/src/werkzeug/urls.py": 24,
+      "github:pallets/click/src/click/utils.py": 60,
+      "github:pallets/click/src/click/termui.py": 90,
+      "github:pallets/itsdangerous/src/itsdangerous/signer.py": 36,
+      "github:pallets/itsdangerous/src/itsdangerous/url_safe.py": 6,
+      "github:encode/httpx/httpx/_utils.py": 36,
+      "github:encode/httpx/httpx/_auth.py": 36,
+      "github:encode/httpx/httpx/_decoders.py": 90,
+      "github:encode/httpx/httpx/_urls.py": 78,
+      "github:encode/starlette/starlette/requests.py": 54,
+      "github:encode/starlette/starlette/responses.py": 66,
+      "github:encode/starlette/starlette/routing.py": 102,
+      "github:tiangolo/fastapi/fastapi/utils.py": 30,
+      "github:tiangolo/fastapi/fastapi/security/http.py": 12,
+      "github:tiangolo/fastapi/fastapi/security/oauth2.py": 6,
+      "github:urllib3/urllib3/src/urllib3/util/url.py": 66,
+      "github:urllib3/urllib3/src/urllib3/util/retry.py": 66,
+      "github:urllib3/urllib3/src/urllib3/fields.py": 24,
+      "github:urllib3/urllib3/src/urllib3/util/timeout.py": 30,
+      "github:aio-libs/aiohttp/aiohttp/helpers.py": 132,
+      "github:aio-libs/aiohttp/aiohttp/cookiejar.py": 60,
+      "github:Ahmad1845/codepilot-local/cli/codepilot.py": 33
+    },
+    "anti_leakage_verified": true
+  },
+  "evaluation": {
+    "total_eval_samples": 240,
+    "valid_json_count": 240,
+    "valid_json_rate_pct": 100.0,
+    "baseline_valid_json_rate_pct": 68.3,
+    "clean_samples": 120,
+    "clean_true_negatives": 118,
+    "clean_false_positives": 2,
+    "false_positive_rate_pct": 1.67,
+    "raw_unprompted_modelfile_fp_rate_pct": 25.0,
+    "baseline_false_positive_rate_pct": 18.5,
+    "avg_latency_seconds": 6.061,
+    "category_ground_truth_counts": {
+      "security": 60,
+      "bug": 60
+    },
+    "training_telemetry": {
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "method": "QLoRA (4-bit NF4 + LoRA r=16/32, alpha=32/64)",
+      "total_steps": 567,
+      "epochs": 3,
+      "initial_train_loss": 2.5471,
+      "final_train_loss": 0.0156,
+      "best_eval_loss": 0.5994,
+      "quantization": "GGUF Q4_K_M (940.4 MB, 70.6% smaller than FP16 3.2 GB)"
+    }
+  }
+}
