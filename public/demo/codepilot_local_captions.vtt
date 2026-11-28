@@ -1,0 +1,31 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.350
+[Specialized AI for Code Reviews]
+What if a small AI model could outperform a general-purpose model at one specific task? This is CodePilot Local, a fine-tuned Qwen model built specifically for professional code reviews.
+
+2
+00:00:13.350 --> 00:00:28.480
+[Runs 100% Locally • Powered by Qwen]
+CodePilot Local runs entirely on your own machine. Simply upload a pull request or Git diff, and the model analyzes your code locally—keeping your source code private while delivering structured, actionable reviews.
+
+3
+00:00:28.480 --> 00:00:43.480
+[Analyzing Pull Request...]
+Instead of producing generic feedback, the model performs a structured analysis, identifying security risks, logic errors, and code quality issues before generating practical recommendations.
+
+4
+00:00:43.480 --> 00:01:03.480
+[Critical Vulnerability Detected]
+Here, CodePilot detects a critical SQL injection vulnerability. It pinpoints the exact location, explains the underlying issue, and generates a secure parameterized fix—turning code review into actionable engineering guidance.
+
+5
+00:01:03.480 --> 00:01:27.640
+[Fine-Tuning Makes the Difference]
+To measure the impact of fine-tuning, we compared CodePilot against the original Qwen model. While the baseline provides only generic feedback, CodePilot accurately detects the vulnerability, identifies its location, and recommends a secure patch. This demonstrates how focused fine-tuning can transform a general language model into a specialized developer tool.
+
+6
+00:01:27.640 --> 00:01:43.640
+[CodePilot Local]
+CodePilot Local demonstrates that compact open-weight language models can become practical, privacy-first developer tools through focused fine-tuning. Thank you for watching.

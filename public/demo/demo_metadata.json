@@ -1,0 +1,77 @@
+{
+  "title": "CodePilot Local — Final 90-Second Product Demo",
+  "resolution": "1920x1080 (Full HD 1080p)",
+  "totalDurationSeconds": 103.64,
+  "voiceStyle": "Calm, confident American male engineer (en-US-AndrewNeural)",
+  "videoUrl": "/demo/codepilot_local_hackathon_demo.mp4",
+  "srtUrl": "/demo/codepilot_local_captions.srt",
+  "vttUrl": "/demo/codepilot_local_captions.vtt",
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "stepBadge": "SCENE 1 · HOOK",
+      "title": "Hook — Base Qwen vs CodePilot Local",
+      "narration": "What if a small AI model could outperform a general-purpose model at one specific task? This is CodePilot Local, a fine-tuned Qwen model built specifically for professional code reviews.",
+      "captionLine1": "Specialized AI for Code Reviews",
+      "captionLine2": "What if a small AI model could outperform a general-purpose model at one specific task? This is CodePilot Local, a fine-tuned Qwen model built specifically for professional code reviews.",
+      "startSec": 0,
+      "endSec": 13.35,
+      "durationSec": 13.35
+    },
+    {
+      "id": "scene-2-product-intro",
+      "stepBadge": "SCENE 2 · PRODUCT INTRODUCTION",
+      "title": "Home Screen — Local Pull Request Upload & Selection",
+      "narration": "CodePilot Local runs entirely on your own machine. Simply upload a pull request or Git diff, and the model analyzes your code locally—keeping your source code private while delivering structured, actionable reviews.",
+      "captionLine1": "Runs 100% Locally • Powered by Qwen",
+      "captionLine2": "CodePilot Local runs entirely on your own machine. Simply upload a pull request or Git diff, and the model analyzes your code locally—keeping your source code private while delivering structured, actionable reviews.",
+      "startSec": 13.35,
+      "endSec": 28.48,
+      "durationSec": 15.13
+    },
+    {
+      "id": "scene-3-analysis",
+      "stepBadge": "SCENE 3 · UPLOAD & ANALYSIS",
+      "title": "Structured On-Device Review Pipeline",
+      "narration": "Instead of producing generic feedback, the model performs a structured analysis, identifying security risks, logic errors, and code quality issues before generating practical recommendations.",
+      "captionLine1": "Analyzing Pull Request...",
+      "captionLine2": "Instead of producing generic feedback, the model performs a structured analysis, identifying security risks, logic errors, and code quality issues before generating practical recommendations.",
+      "startSec": 28.48,
+      "endSec": 43.48,
+      "durationSec": 15
+    },
+    {
+      "id": "scene-4-results",
+      "stepBadge": "SCENE 4 · REVIEW RESULTS",
+      "title": "Critical SQL Injection Detected with Secure Patch",
+      "narration": "Here, CodePilot detects a critical SQL injection vulnerability. It pinpoints the exact location, explains the underlying issue, and generates a secure parameterized fix—turning code review into actionable engineering guidance.",
+      "captionLine1": "Critical Vulnerability Detected",
+      "captionLine2": "Here, CodePilot detects a critical SQL injection vulnerability. It pinpoints the exact location, explains the underlying issue, and generates a secure parameterized fix—turning code review into actionable engineering guidance.",
+      "startSec": 43.48,
+      "endSec": 63.48,
+      "durationSec": 20
+    },
+    {
+      "id": "scene-5-compare",
+      "stepBadge": "SCENE 5 · BASE vs FINE-TUNED",
+      "title": "Side-by-Side Comparison: Fine-Tuning Makes the Difference",
+      "narration": "To measure the impact of fine-tuning, we compared CodePilot against the original Qwen model. While the baseline provides only generic feedback, CodePilot accurately detects the vulnerability, identifies its location, and recommends a secure patch. This demonstrates how focused fine-tuning can transform a general language model into a specialized developer tool.",
+      "captionLine1": "Fine-Tuning Makes the Difference",
+      "captionLine2": "To measure the impact of fine-tuning, we compared CodePilot against the original Qwen model. While the baseline provides only generic feedback, CodePilot accurately detects the vulnerability, identifies its location, and recommends a secure patch. This demonstrates how focused fine-tuning can transform a general language model into a specialized developer tool.",
+      "startSec": 63.48,
+      "endSec": 87.64,
+      "durationSec": 24.16
+    },
+    {
+      "id": "scene-6-closing",
+      "stepBadge": "SCENE 6 · CLOSING",
+      "title": "CodePilot Local — Offline AI Code Review",
+      "narration": "CodePilot Local demonstrates that compact open-weight language models can become practical, privacy-first developer tools through focused fine-tuning. Thank you for watching.",
+      "captionLine1": "CodePilot Local",
+      "captionLine2": "Offline AI Code Review  •  Built for Qwen Local Hackathon 2026",
+      "startSec": 87.64,
+      "endSec": 103.64,
+      "durationSec": 16
+    }
+  ]
+}

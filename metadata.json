@@ -1,0 +1,6 @@
+{
+  "name": "HF Model Studio",
+  "description": "Connect your Hugging Face model to inspect Hub metadata, run live inference in a sample project workflow, evaluate batch inputs, and generate production integration code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
