@@ -1,5 +1,4 @@
 starter_repo/
-hf-model-studio/
 *.gguf
 *.bin
 *.safetensors
